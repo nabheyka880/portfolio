@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+
+import FirstDiscord from "/src/assets/images/1_bot.png";
+import SecondDiscord from "/src/assets/images/2_bot.png";
+
+const videosImported = import.meta.glob("/src/assets/videos/*.mp4", {import: "default", eager: true})
+const videos: string[] = []
+for (const [_, videoPath] of Object.entries(videosImported)) {
+    if (videoPath === undefined || videoPath === null) continue
+    videos.push(videoPath.toString())
+}
+---
+
+<Base title="work">
+    <main class="flex items-center justify-center min-h-screen text-[0.88rem] gap-5">
+        <div class="bg"></div>
+
+        <div class="w-250 flex flex-col bg-white pb-5 pt-5 px-10 border-3 border-black drop-shadow-[10px_10px_black] z-1 relative">
+            <h2>hello there!!</h2>
+            <p>here is the work i've done regarding coding</p>
+
+            <ul class="list-none">
+                {videos.map((path) => <li class="mb-1.25 mr-1.25 inline-block"><video src={path} class="max-h-37.5" controls muted/></li>)}
+            </ul>
+
+            <p>i've made a couple stuff outside of Roblox, them being:</p>
+            <ul class="stylized-ul">
+                <li><a href="https://forbidden-universe.vercel.app/">Forbidden Universe</a></li>
+                <li><strong>Discord bots</strong> <em>(i haven't worked on it in a while but it's recent!)</em></li>
+                <div class="ml-5.5">
+                   {[FirstDiscord, SecondDiscord].map((value) => <img class="max-h-62.5 inline-block mr-1.25" src={value.src} alt="Discord image bot"/>)}
+                </div>
+            </ul>
+        </div>
+    </main>
+</Base>

@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+
+import MeAura from "../assets/images/me.webp";
+import Twitter from "../assets/images/icons/twitter.webp";
+import Youtube from "../assets/images/icons/youtube.webp";
+import axios from "axios";
+
+const projects = [
+    "Fractured Genesis",
+    "Out of Space",
+    "Terror Realm"
+]
+
+const personalProjects = [
+    {name: "Forbidden Universe", href: "https://forbidden-universe.vercel.app"},
+    {name: "Mike's World (may get remade)", href: "https://www.roblox.com/games/112411984130224/RECODE-Mikes-World"}
+]
+
+const request = await axios.get("https://thumbnails.roblox.com/v1/users/avatar?userIds=1677955856&includeBackground=false&size=140x140&format=Webp&isCircular=false")
+const dataProfile = request.data.data[0]
+---
+
+<Base title="main">
+    <main class="flex items-center justify-center min-h-screen text-[0.88rem] gap-5">
+        <div class='bg'/>
+
+        <div class="flex flex-col bg-white w-77.5 border-3 border-gray-400 z-1 relative py-7.5 px-7.5">
+            <h2>what do i call this 💭</h2>
+            <ul class="stylized-ul">
+                <li>i like bunnies!</li>
+                <li>my pronouns are <strong>He/Him!</strong></li>
+                <li>i'm not the best at socializing</li>
+                <li>my birthday is on the <strong>28th of January!</strong></li>
+            </ul>
+        </div>
+
+        <div class="flex flex-col pt-5 px-10 pb-[7%] border-3 border-black drop-shadow-[10px_10px_black] bg-white z-1 relative">
+            <h2>hello!!</h2>
+
+            <div class="border-2 border-black max-w-fit border-collapse">
+                <header class="bg-[#ff0000] px-3 py-1.5 text-white border-b-2 border-black">MY VERY EVIL DNI LIST</header>
+                <ul class="stylized-ul pl-2.5 my-2.5">
+                    <li>NSFW</li>
+                    <li>Proship</li>
+                    <li>Gore</li>
+                </ul>
+            </div>
+
+            <p>i'm <strong>nab</strong>, i'm 15, i like to code, draw and other stuff!!</p>
+            <p>i currently work on {projects.length} projects! them being:</p>
+
+            <ul class="stylized-ul">
+                {projects.map((name) => <li>{name}</li>)}
+            </ul>
+
+            <p>i have some projects of my own!!</p>
+            <ul class="stylized-ul">
+                {personalProjects.map((info) => <li><a href={info.href} target="_blank">{info.name}</a></li>)}
+            </ul>
+            <img class="max-h-37.5 absolute bottom-0 left-[64%]" src={MeAura.src} alt="me!"/>
+        </div>
+
+        <div class="flex flex-col bg-white w-77.5 border-3 border-gray-400 z-1 relative py-7.5 px-7.5">
+            <h2>socials!</h2>
+            <p>here are my socials!! if you want.. sigh..</p>
+            <div class="flex flex-col justify-center items-center">
+                <a class="hover:scale-105 transition" href="https://www.youtube.com/@nab_heyka" target="_blank">
+                    <img class="max-h-25" src={Youtube.src} alt="YouTube logo"/>
+                </a>
+                
+                <a class="hover:scale-105 transition" href="https://www.twitter.com/nab_heyka" target="_blank">
+                    <img class="max-h-25" src={Twitter.src} alt="Twitter logo"/>
+                </a>
+            </div>
+        </div>
+
+        <img class="fixed z-1 animate-[spin_30s_linear_infinite] top-[83%] left-0.75" src={dataProfile.imageUrl} alt="Roblox avatar"/>
+    </main>
+</Base>

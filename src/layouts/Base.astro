@@ -1,0 +1,31 @@
+---
+import Font from "astro/components/Font.astro";
+import "../styles/layouts/base.css";
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <Font cssVariable="--font-comic-relief"/>
+        
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+        <title>{title} ~ nab's thingie</title>
+
+        <!-- Open Graph -->
+        <meta property="og:title" content=`${title} ~ nab's thingie`/>
+        <meta property="og:type" content="website"/>
+        <meta property="og:image" content="/icon.webp"/>
+        <meta property="og:url" content={Astro.url.href}/>
+        <meta property="og:description" content="the 50 millionth portfolio i made!"/>
+
+        <link rel="icon" href="/icon.webp">
+    </head>
+
+    <body style="font-family: var(--font-comic-relief),serif">
+        <slot/>
+    </body>
+</html>

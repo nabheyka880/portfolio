@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@layer base {
+    html, body {@apply h-full}
+    h2 {@apply mb-0.5 text-center text-xl font-bold}
+    p {@apply m-2}
+    a {@apply font-bold text-cyan-900}
+}
+
+@layer components {
+    .bg {@apply bg-[url(/src/assets/images/pattern.jpg)] w-full h-full fixed opacity-[0.1] animate-scroll-background bg-repeat inset-0}
+
+    .stylized-ul {@apply text-start pl-0 list-none}
+    .stylized-ul li::before {
+        @apply pl-0 pr-2.5;
+        content: "* ";
+        color: gray
+    }
+}
+
+@theme {
+    --animate-scroll-background: scroll-background 30s linear infinite;
+    --animate-rotate: rotate 30s linear infinite;
+
+    @keyframes scroll-background {
+        from {background-position: 0 0}
+        to {background-position: -1000px -500px;}
+    }
+}
