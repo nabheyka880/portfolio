@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import SourceCode from "../components/SourceCode.astro";
 
 import MeAura from "../assets/images/me.webp";
 import Twitter from "../assets/images/icons/twitter.webp";
@@ -24,6 +25,7 @@ const dataProfile = request.data.data[0]
 <Base title="main">
     <main class="flex items-center justify-center min-h-screen text-[0.88rem] gap-5">
         <div class='bg'/>
+        <SourceCode/>
 
         <div class="flex flex-col bg-white w-77.5 border-3 border-gray-400 z-1 relative py-7.5 px-7.5">
             <h2>what do i call this 💭</h2>
