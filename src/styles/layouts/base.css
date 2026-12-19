@@ -19,11 +19,11 @@
 }
 
 @theme {
-    --animate-scroll-background: scroll-background 30s linear infinite;
+    --animate-scroll-background: scroll-background 60s linear infinite;
     --animate-rotate: rotate 30s linear infinite;
 
     @keyframes scroll-background {
         from {background-position: 0 0}
-        to {background-position: -1000px -500px;}
+        to {background-position: -1920px -973px;}
     }
 }
